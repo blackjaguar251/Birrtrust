@@ -2,6 +2,7 @@ import React from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.jsx';
 import './styles/global.css';
+import Cursor from './components/Cursor/Cursor.jsx';
 
 document.addEventListener('click', (event) => {
   const link = event.target.closest('a');
@@ -13,6 +14,6 @@ document.addEventListener('click', (event) => {
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    <App />
+    <><Cursor /><App /></>
   </React.StrictMode>,
 );

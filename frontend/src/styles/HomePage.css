@@ -27,6 +27,7 @@
 @media (prefers-reduced-motion: reduce) { .redesign-provider-logos { animation: none; } }
 .redesign-home { position: relative; }
 .redesign-home::before { position: fixed; z-index: 0; inset: 0; pointer-events: none; content: ''; opacity: .7; background: radial-gradient(circle at 12% 18%, rgb(139 92 246 / 15%), transparent 24%), radial-gradient(circle at 88% 52%, rgb(192 132 252 / 13%), transparent 28%); }
+.redesign-home::after { position: fixed; z-index: 0; top: var(--pointer-y, 50vh); left: var(--pointer-x, 50vw); width: 420px; height: 420px; pointer-events: none; content: ''; border-radius: 50%; opacity: .34; background: radial-gradient(circle, rgb(167 139 250 / 24%) 0, rgb(139 92 246 / 10%) 28%, transparent 70%); filter: blur(18px); transform: translate(-50%, -50%); transition: top .18s ease-out, left .18s ease-out; }
 .redesign-home > * { position: relative; z-index: 1; }
 .redesign-button:hover { box-shadow: 0 12px 30px rgb(213 244 119 / 20%); }
 .redesign-bento-card { transition: transform .3s ease, box-shadow .3s ease; }
