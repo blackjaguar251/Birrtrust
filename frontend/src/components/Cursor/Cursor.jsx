@@ -1,5 +1,4 @@
 import { useEffect } from 'react';
-import './Cursor.css';
 
 export default function Cursor() {
   useEffect(() => {
@@ -11,5 +10,5 @@ export default function Cursor() {
     return () => window.removeEventListener('pointermove', move);
   }, []);
 
-  return <span className="pointer-energy" aria-hidden="true" />;
+  return null;
 }
