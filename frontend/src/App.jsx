@@ -6,9 +6,16 @@ import HomePage from './components/HomePage/HomePage.jsx';
 import { APP_BASE } from './config/api.js';
 
 export default function App() {
-  const path = window.location.pathname.startsWith(APP_BASE)
-    ? `/${window.location.pathname.slice(APP_BASE.length)}`
-    : window.location.pathname;
+  const pathname = window.location.pathname.replace(/\/+$/, '');
+  const path = pathname.endsWith('/login')
+    ? '/login'
+    : pathname.endsWith('/signup')
+      ? '/signup'
+      : pathname.endsWith('/dashboard')
+        ? '/dashboard'
+        : pathname === APP_BASE.replace(/\/+$/, '') || pathname === ''
+          ? '/'
+          : pathname;
 
   if (path === '/login') return <LoginPage />;
   if (path === '/signup') return <SignupPage />;
