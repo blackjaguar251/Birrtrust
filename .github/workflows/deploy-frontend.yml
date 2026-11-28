@@ -38,7 +38,12 @@ jobs:
         env:
           VITE_API_BASE_URL: https://birrtrust.onrender.com
       - name: Add SPA fallback for frontend routes
-        run: cp frontend/dist/index.html frontend/dist/404.html
+        run: |
+          cp frontend/dist/index.html frontend/dist/404.html
+          mkdir -p frontend/dist/login frontend/dist/signup frontend/dist/dashboard
+          cp frontend/dist/index.html frontend/dist/login/index.html
+          cp frontend/dist/index.html frontend/dist/signup/index.html
+          cp frontend/dist/index.html frontend/dist/dashboard/index.html
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact
