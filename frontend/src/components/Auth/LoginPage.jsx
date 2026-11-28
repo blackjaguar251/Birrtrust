@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import AuthLayout from './AuthLayout.jsx';
 import useSessionRedirect from './useSessionRedirect.js';
 import logo from '../../assets/logo/companylogo.png';
+import { API_BASE } from '../../config/api.js';
 
 export default function LoginPage() {
   const checkingSession = useSessionRedirect();
@@ -14,7 +15,7 @@ export default function LoginPage() {
     setLoading(true);
     setMessage('');
     try {
-      const response = await fetch('http://localhost:3001/api/auth/login', {
+      const response = await fetch(API_BASE + '/api/auth/login', {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(form),
       });
       const result = await response.json();

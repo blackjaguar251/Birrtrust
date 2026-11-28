@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
-
-const API_BASE = 'http://localhost:3001';
+import { API_BASE } from '../../config/api.js';
 
 export default function useSessionRedirect() {
   const [checking, setChecking] = useState(() => Boolean(localStorage.getItem('birrtrustSession')));

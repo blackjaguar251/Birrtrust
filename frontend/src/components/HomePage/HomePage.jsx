@@ -7,6 +7,7 @@ import awashLogo from '../../assets/logo/awash.png';
 import abyssiniaLogo from '../../assets/logo/abyssinia.jfif';
 import coopLogo from '../../assets/logo/coop bank of oromia.jfif';
 import '../../styles/HomePage.css';
+import { API_BASE } from '../../config/api.js';
 
 const providers = [
   ['CBE', cbeLogo], ['telebirr', telebirrLogo], ['Dashen', dashenLogo],
@@ -43,7 +44,7 @@ export default function HomePage() {
     setReference(receiptId);
     setCheckingReceipt(true); setDemoMessage('Reading receipt…');
     try {
-      const response = await fetch('http://localhost:3001/api/v1/verify-link', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ transactionId: receiptId }) });
+      const response = await fetch(API_BASE + '/api/v1/verify-link', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ transactionId: receiptId }) });
       const result = await response.json();
       if (!response.ok) throw new Error(result.message || 'Unable to read this receipt.');
       setReceiptResult(result); setDemoMessage('');

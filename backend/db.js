@@ -8,6 +8,7 @@ export const pool = new Pool({
   database: process.env.PGDATABASE || 'birrtrust',
   user: process.env.PGUSER || 'birrtrust_app',
   password: process.env.PGPASSWORD || 'BirrTrustLocal2026!',
+  ssl: process.env.PGSSL === 'true' ? { rejectUnauthorized: false } : undefined,
 });
 
 export async function initializeDatabase() {

@@ -2,8 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import Brand from '../Brand/Brand.jsx';
 import '../../styles/Dashboard.css';
 import '../../styles/ApiKeyActions.css';
-
-const API_BASE = 'http://localhost:3001';
+import { API_BASE } from '../../config/api.js';
 const defaultPayload = '{\n  "metadata": {\n    "source": "dashboard-simulator"\n  }\n}';
 const menuItems = [
   { id: 'overview', icon: '◫', label: 'Dashboard' },
