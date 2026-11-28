@@ -1,5 +1,0 @@
-.cursor-dot, .cursor-ring { position: fixed; z-index: 9999; pointer-events: none; transform: translate3d(-100px, -100px, 0); }
-.cursor-dot { width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: #d5f477; box-shadow: 0 0 18px #d5f477; }
-.cursor-ring { width: 34px; height: 34px; margin: -17px 0 0 -17px; border: 1px solid rgb(213 244 119 / 72%); border-radius: 50%; transition: width .2s ease, height .2s ease, margin .2s ease, border-color .2s ease, background .2s ease; }
-.cursor-hover .cursor-ring { width: 52px; height: 52px; margin: -26px 0 0 -26px; border-color: #ff8f5c; background: rgb(255 143 92 / 10%); }
-@media (pointer: coarse), (prefers-reduced-motion: reduce) { .cursor-dot, .cursor-ring { display: none; } }
