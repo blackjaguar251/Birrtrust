@@ -1,0 +1,81 @@
+.hero { display: flex; flex-direction: column; align-items: center; padding-top: 20px; padding-bottom: 76px; }
+.network-board { position: relative; width: 100%; height: clamp(330px, 39vw, 510px); overflow: hidden; border: 1px solid #ece8f0; background-color: #f8f7fa; background-image: radial-gradient(#d9d2e1 1.35px, transparent 1.35px); background-position: 11px 11px; background-size: 24px 24px; }
+.network-board__lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.network-board__lines path { fill: none; stroke: #e2dee8; stroke-width: 2.2; vector-effect: non-scaling-stroke; }
+.network-board__flow { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.network-board__flow path { fill: none; stroke: #9a70cc; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 2 17; stroke-dashoffset: 0; opacity: .7; filter: drop-shadow(0 0 3px rgb(114 62 195 / 48%)); vector-effect: non-scaling-stroke; animation: wire-flow 2.4s linear infinite, wire-glow 3.2s ease-in-out infinite alternate; }
+.network-board__flow path:nth-child(2) { animation-delay: -.7s, -.8s; }
+.network-board__flow path:nth-child(3) { animation-delay: -1.3s, -1.1s; }
+.network-board__flow path:nth-child(4) { animation-delay: -.4s, -.5s; }
+.network-board__flow path:nth-child(5) { animation-delay: -1.7s, -.9s; }
+.network-board__flow path:nth-child(6) { animation-delay: -.9s, -1.4s; }
+.network-board__flow path:nth-child(7) { animation-delay: -1.9s, -.3s; }
+.network-provider { position: absolute; z-index: 2; top: 5%; display: grid; width: clamp(66px, 7vw, 92px); aspect-ratio: 1; place-items: center; border: 2px solid var(--brand); border-radius: 50%; background: white; box-shadow: 0 2px 5px rgb(41 30 54 / 8%); }
+.network-provider { animation: provider-float 4.8s ease-in-out infinite; }
+.network-provider--2 { animation-delay: -.8s; }
+.network-provider--3 { animation-delay: -1.6s; }
+.network-provider--4 { animation-delay: -2.4s; }
+.network-provider img { width: 70%; height: 70%; border-radius: 50%; object-fit: contain; }
+.network-provider--1 { left: 23.5%; }
+.network-provider--2 { left: 39.8%; }
+.network-provider--3 { left: 56.3%; }
+.network-provider--4 { left: 72.8%; }
+.network-card { position: absolute; z-index: 3; display: flex; min-height: 72px; align-items: center; justify-content: center; gap: 13px; padding: 14px 20px; border: 1px solid #ece8f0; background: #fff; color: var(--brand); font-size: clamp(15px, 1.2vw, 22px); font-weight: 600; box-shadow: 0 3px 7px rgb(30 26 39 / 12%); }
+.network-card .icon { flex: none; }
+.network-card--cache { top: 65%; left: 16%; width: 250px; }
+.network-card--core { top: 65%; left: 39%; width: 250px; min-height: 80px; font-size: 23px; }
+.network-card--core { animation: core-glow 2.8s ease-in-out infinite alternate; }
+.network-card--api { top: 36%; left: 72.5%; width: 210px; }
+.network-card--mobile { top: 75%; left: 72.5%; width: 210px; min-height: 88px; }
+.network-card__mark { position: relative; width: 37px; height: 37px; flex: none; border-radius: 10px 10px 10px 3px; background: var(--brand); }
+.network-card__mark::after { position: absolute; top: 12px; right: 3px; width: 14px; height: 14px; border-radius: 50%; background: white; content: ''; }
+.network-board__corner { position: absolute; width: 15px; height: 15px; border-color: #88828f; border-style: solid; }
+.network-board__corner--tl { top: 0; left: 0; border-width: 1px 0 0 1px; }
+.network-board__corner--tr { top: 0; right: 0; border-width: 1px 1px 0 0; }
+.network-board__corner--bl { bottom: 0; left: 0; border-width: 0 0 1px 1px; }
+.network-board__corner--br { right: 0; bottom: 0; border-width: 0 1px 1px 0; }
+@keyframes wire-flow { to { stroke-dashoffset: -76; } }
+@keyframes wire-glow { from { opacity: .3; } to { opacity: .95; } }
+@keyframes provider-float { 0%, 100% { transform: translateY(0); box-shadow: 0 2px 5px rgb(41 30 54 / 8%); } 50% { transform: translateY(-5px); box-shadow: 0 7px 18px rgb(114 62 195 / 18%); } }
+@keyframes core-glow { from { box-shadow: 0 3px 8px rgb(30 26 39 / 12%), 0 0 0 0 rgb(114 62 195 / 0%); } to { box-shadow: 0 5px 18px rgb(30 26 39 / 14%), 0 0 22px 2px rgb(114 62 195 / 17%); } }
+.hero__copy { width: 100%; margin-top: 54px; text-align: center; }
+.eyebrow { display: none; }
+.hero h1 { margin: 0; color: #17151a; font-family: var(--serif); font-size: clamp(40px, 4.4vw, 56px); font-weight: 700; line-height: 1.08; letter-spacing: -.065em; }
+.hero__copy > p { margin: 17px auto 0; color: var(--muted); font-size: 16px; }
+.hero__actions { display: flex; justify-content: center; gap: 22px; margin-top: 24px; }
+.hero__note { display: flex; align-items: center; gap: 8px; margin-top: 25px; color: #7d897f; font-size: 12px; }
+.hero__note .icon { color: var(--brand); }
+@media (max-width: 900px) {
+  .network-card--cache { left: 8%; width: 215px; }
+  .network-card--core { left: 34%; width: 220px; }
+  .network-card--api, .network-card--mobile { left: 72%; width: 190px; }
+}
+@media (max-width: 680px) {
+  .hero { padding-top: 12px; padding-bottom: 50px; }
+  .network-board { height: 340px; background-size: 20px 20px; }
+  .network-provider { top: 6%; width: 54px; border-width: 1.5px; }
+  .network-provider--1 { left: 7%; }
+  .network-provider--2 { left: 30%; }
+  .network-provider--3 { left: 53%; }
+  .network-provider--4 { left: 76%; }
+  .network-card { min-height: 53px; gap: 7px; padding: 9px; font-size: 12px; }
+  .network-card .icon { width: 17px; height: 17px; }
+  .network-card--cache { top: 66%; left: 4%; width: 38%; }
+  .network-card--core { top: 66%; left: 43%; width: 42%; min-height: 60px; font-size: 15px; }
+  .network-card__mark { width: 26px; height: 26px; border-radius: 7px 7px 7px 2px; }
+  .network-card__mark::after { top: 8px; right: 2px; width: 11px; height: 11px; }
+  .network-card--api { top: 35%; left: 65%; width: 30%; }
+  .network-card--mobile { top: 83%; left: 64%; width: 32%; min-height: 55px; }
+  .hero__copy { margin-top: 39px; }
+  .hero h1 { font-size: clamp(38px, 8vw, 52px); }
+  .hero__copy > p { max-width: 420px; font-size: 14px; line-height: 1.6; }
+}
+@media (max-width: 400px) {
+  .network-board { height: 305px; }
+  .network-card--api { left: 67%; width: 28%; }
+  .network-card--mobile { left: 67%; width: 29%; }
+  .hero h1 { font-size: 37px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .network-board__flow path, .network-provider, .network-card--core { animation: none; }
+}

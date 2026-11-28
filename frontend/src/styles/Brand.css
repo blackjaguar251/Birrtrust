@@ -1,0 +1,5 @@
+.brand { display: inline-flex; flex: none; align-items: center; width: fit-content; color: var(--brand); }
+.brand__logo { display: block; width: 190px; height: auto; border-radius: 0; object-fit: contain; }
+.brand__name { font-family: var(--serif); font-size: 27px; line-height: 1; font-weight: 800; letter-spacing: -.055em; }
+.brand--light { color: white; }
+@media (max-width: 680px) { .brand__logo { width: 160px; } }

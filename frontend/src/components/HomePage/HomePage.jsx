@@ -1,0 +1,69 @@
+import React, { useState } from 'react';
+import Brand from '../Brand/Brand.jsx';
+import cbeLogo from '../../assets/logo/cbe.jfif';
+import telebirrLogo from '../../assets/logo/tele birr.jfif';
+import dashenLogo from '../../assets/logo/dashen.png';
+import awashLogo from '../../assets/logo/awash.png';
+import abyssiniaLogo from '../../assets/logo/abyssinia.jfif';
+import coopLogo from '../../assets/logo/coop bank of oromia.jfif';
+import '../../styles/HomePage.css';
+
+const providers = [
+  ['CBE', cbeLogo], ['telebirr', telebirrLogo], ['Dashen', dashenLogo],
+  ['Awash', awashLogo], ['Abyssinia', abyssiniaLogo], ['COOP', coopLogo],
+];
+
+const steps = [
+  ['01', 'Send one request', 'Pass a receipt, reference, image, or PDF to the same endpoint.'],
+  ['02', 'We read the signal', 'BirrTrust identifies the provider and extracts the payment details.'],
+  ['03', 'Get a clear answer', 'Receive one predictable JSON response your product can act on.'],
+];
+
+function getReceiptId(value) {
+  const input = value.trim();
+  if (/^https?:\/\//i.test(input)) {
+    try { return new URL(input).pathname.split('/').filter(Boolean).at(-1) || ''; }
+    catch { return ''; }
+  }
+  return input;
+}
+
+export default function HomePage() {
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [reference, setReference] = useState('');
+  const [demoMessage, setDemoMessage] = useState('');
+  const [receiptResult, setReceiptResult] = useState(null);
+  const [checkingReceipt, setCheckingReceipt] = useState(false);
+
+  async function runDemo(event) {
+    event.preventDefault();
+    setReceiptResult(null);
+    const receiptId = getReceiptId(reference);
+    if (!/^v2-[A-Za-z0-9_-]{8,120}$/.test(receiptId)) { setDemoMessage('Enter a CBE transaction ID starting with v2-, or paste its receipt link.'); return; }
+    setReference(receiptId);
+    setCheckingReceipt(true); setDemoMessage('Reading receipt…');
+    try {
+      const response = await fetch('http://localhost:3001/api/v1/verify-link', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ transactionId: receiptId }) });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.message || 'Unable to read this receipt.');
+      setReceiptResult(result); setDemoMessage('');
+    } catch (error) { setDemoMessage(error.message); }
+    finally { setCheckingReceipt(false); }
+  }
+
+  return <div className="redesign-home">
+    <header className="redesign-nav">
+      <div className="redesign-shell redesign-nav__inner"><Brand /><button className="redesign-nav__toggle" type="button" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Toggle navigation">{mobileOpen ? '×' : '☰'}</button><nav className={mobileOpen ? 'redesign-nav__links is-open' : 'redesign-nav__links'}><a href="#product" onClick={() => setMobileOpen(false)}>Product</a><a href="#how-it-works" onClick={() => setMobileOpen(false)}>How it works</a><a href="#developers" onClick={() => setMobileOpen(false)}>Developers</a><a href="#providers" onClick={() => setMobileOpen(false)}>Providers</a><a className="redesign-nav__login" href="/login" onClick={() => setMobileOpen(false)}>Sign in</a><a className="redesign-button redesign-button--nav" href="/login" onClick={() => setMobileOpen(false)}>Get started <span>↗</span></a></nav></div>
+    </header>
+    <main>
+      <section className="redesign-hero" id="product"><div className="redesign-shell redesign-hero__grid"><div className="redesign-hero__copy"><div className="redesign-pill"><span className="redesign-pill__dot" /> Payment truth, in one request</div><h1>Stop guessing.<br /><em>Start knowing.</em></h1><p className="redesign-hero__lead">A calmer way to verify Ethiopian payments. One API reads the receipt, finds the provider, and returns an answer your product understands.</p><div className="redesign-hero__actions"><a className="redesign-button" href="/login">Build with BirrTrust <span>↗</span></a><a className="redesign-text-link" href="#how-it-works">See how it works <span>↓</span></a></div><div className="redesign-hero__trust"><span>Trusted signal layer</span><div className="redesign-avatar-stack"><b>BT</b><b>✓</b><b>ET</b></div><span>for modern payment teams</span></div></div><div className="redesign-hero__visual"><div className="redesign-orbit redesign-orbit--one" /><div className="redesign-orbit redesign-orbit--two" /><div className="redesign-status-card"><span className="redesign-status-card__pulse" /> LIVE RECEIPT SIGNAL <strong>98.4%</strong></div><div className="redesign-receipt"><div className="redesign-receipt__head"><span className="redesign-receipt__logo">B</span><div><b>Payment found</b><small>Just now · CBE</small></div><span className="redesign-check">✓</span></div><div className="redesign-receipt__amount">250.00 <small>ETB</small></div><div className="redesign-receipt__line"><span>Transaction ID</span><b>FT25356LL011</b></div><div className="redesign-receipt__line"><span>Confidence</span><b className="redesign-green">High · 98%</b></div><div className="redesign-receipt__bar"><span /></div><div className="redesign-receipt__footer"><span>BirrTrust verified</span><span>11:42:08</span></div></div><div className="redesign-floating-chip redesign-floating-chip--top">✦ <span>All providers<br /><b>one interface</b></span></div><div className="redesign-floating-chip redesign-floating-chip--bottom">↗ <span>Response time<br /><b>240 ms</b></span></div></div></div></section>
+      <section className="redesign-provider-rail" id="providers"><div className="redesign-shell redesign-provider-rail__inner"><span>WORKS ACROSS YOUR NETWORK</span><div className="redesign-provider-logos">{providers.map(([name, logo]) => <div key={name}><img src={logo} alt="" /><b>{name}</b></div>)}</div><span className="redesign-provider-count">+ more connected</span></div></section>
+      <section className="redesign-section redesign-section--light" id="how-it-works"><div className="redesign-shell"><div className="redesign-section-heading"><div><span className="redesign-eyebrow">THE SIMPLE PART</span><h2>Receipts are messy.<br /><span>Your integration shouldn’t be.</span></h2></div><p>Every bank formats information differently. Your app gets one clean contract, every time.</p></div><div className="redesign-steps">{steps.map(([number, title, text]) => <article className="redesign-step" key={number}><span>{number}</span><div><h3>{title}</h3><p>{text}</p></div><i>↗</i></article>)}</div></div></section>
+      <section className="redesign-bento" id="developers"><div className="redesign-shell"><div className="redesign-bento__intro"><span className="redesign-eyebrow">BUILT FOR MOMENTUM</span><h2>More signal.<br /><span>Less friction.</span></h2><p>From a marketplace checkout to an internal finance tool, verification should feel like a small, reliable building block.</p></div><div className="redesign-bento__grid"><article className="redesign-bento-card redesign-bento-card--code"><div className="redesign-card-label"><span>01</span> DEVELOPER FIRST</div><h3>One request.<br />One response.</h3><pre>{"POST /api/v1/verify\nx-api-key: bt_live_••••••\n\n{\n  \"valid\": true,\n  \"status\": \"verified\",\n  \"bank\": \"cbe\",\n  \"amount\": 250\n}"}</pre><a href="http://localhost:3001/api/v1" target="_blank" rel="noreferrer">Explore the API ↗</a></article><article className="redesign-bento-card redesign-bento-card--green"><div className="redesign-card-label"><span>02</span> HUMAN READABLE</div><div className="redesign-mini-chart"><div className="redesign-chart__top"><span>Successful checks</span><b>+18.2%</b></div><div className="redesign-bars"><i /><i /><i /><i /><i /><i /><i /><i /><i /></div><div className="redesign-chart__labels"><span>Mon</span><span>Today</span></div></div><h3>Clarity compounds.</h3><p>Turn payment noise into decisions people can trust.</p></article><article className="redesign-bento-card redesign-bento-card--purple"><div className="redesign-card-label"><span>03</span> READY TO GROW</div><div className="redesign-network-icon">◎</div><h3>Built for every<br />payment path.</h3><p>Start with a receipt. Scale to the network.</p></article></div></div></section>
+      <section className="redesign-verify"><div className="redesign-shell redesign-verify__inner"><div><span className="redesign-eyebrow">TRY THE FLOW</span><h2>See the answer<br /><em>before you build.</em></h2><p>Paste the CBE transaction ID beginning with <code>v2-</code>. If you paste the full receipt link, the page keeps only its transaction ID.</p></div><form className="redesign-demo" onSubmit={runDemo}><label htmlFor="demo-reference">CBE transaction ID</label><div><input id="demo-reference" value={reference} onChange={(event) => { setReference(event.target.value); setDemoMessage(''); setReceiptResult(null); }} placeholder="v2-hfHCxOlp094j3zj92BbK" /><button type="submit" disabled={checkingReceipt}>{checkingReceipt ? 'Reading…' : <>Check <span>↗</span></>}</button></div>{demoMessage && <small className={checkingReceipt ? 'is-loading' : ''}>{demoMessage}</small>}{receiptResult && <div className="redesign-result" role="status"><div className="redesign-result__head"><strong>{receiptResult.message}</strong><span>✓</span></div><div className="redesign-result__grid"><div><small>Sender</small><b>{receiptResult.sender || 'Not found'}</b></div><div><small>Sender account</small><b>{receiptResult.senderAccountLast4 ? `•••• ${receiptResult.senderAccountLast4}` : 'Not found'}</b></div><div><small>Amount</small><b>{receiptResult.amount ? `${receiptResult.amount.toLocaleString()} ${receiptResult.currency || 'ETB'}` : 'Not found'}</b></div><div><small>Receiver</small><b>{receiptResult.receiver || 'Not found'}</b></div><div><small>Time</small><b>{receiptResult.time || 'Not found'}</b></div></div></div>}<span className="redesign-demo__note">CBE host is fixed by BirrTrust · No bank selection required</span></form></div></section>
+      <section className="redesign-final"><div className="redesign-shell"><div className="redesign-final__box"><span className="redesign-eyebrow">THE NEXT PAYMENT IS ALREADY MOVING</span><h2>Make trust<br /><em>the default.</em></h2><a className="redesign-button redesign-button--cream" href="/login">Create your workspace <span>↗</span></a><div className="redesign-final__orb" /></div></div></section>
+    </main>
+    <footer className="redesign-footer"><div className="redesign-shell redesign-footer__inner"><Brand /><span>Payment verification infrastructure for Ethiopia.</span><span>© 2026 BirrTrust</span></div></footer>
+  </div>;
+}
+

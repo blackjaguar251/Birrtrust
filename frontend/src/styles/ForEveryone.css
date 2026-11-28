@@ -1,0 +1,34 @@
+.audiences-section { background: #fff; }
+.section-heading--center { display: block; margin-bottom: 42px; text-align: center; }
+.section-heading--center h2 { margin-top: 14px; color: #17151a; font-size: clamp(32px, 4vw, 50px); }
+.audience-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid #ece8f0; background: #fff; }
+.audience-card { position: relative; display: flex; min-width: 0; min-height: 445px; flex-direction: column; align-items: flex-start; overflow: hidden; padding: 25px 27px 28px; }
+.audience-card + .audience-card { border-left: 1px solid #ece8f0; }
+.audience-card .section-kicker { margin-top: 23px; font-size: 9px; }
+.audience-card h3 { margin: 10px 0 10px; color: #28242e; font-family: var(--serif); font-size: 22px; font-weight: 650; line-height: 1.2; letter-spacing: -.04em; }
+.audience-card > p { max-width: 330px; margin: 0; color: #716a78; font-size: 12px; line-height: 1.7; }
+.audience-card .text-link { margin-top: auto; padding-top: 20px; font-size: 12px; }
+.integration-visual { position: relative; display: flex; width: 100%; height: 155px; align-items: center; justify-content: center; overflow: hidden; background-color: #f8f6fa; background-image: linear-gradient(#eeeaf2 1px, transparent 1px), linear-gradient(90deg, #eeeaf2 1px, transparent 1px); background-size: 24px 24px; }
+.integration-visual--code { gap: 11px; }
+.integration-visual--code span { position: relative; z-index: 1; display: grid; width: 48px; height: 53px; place-items: center; border: 1px solid #e7e0ed; border-radius: 10px; background: #fff; color: var(--brand); font-size: 12px; font-weight: 800; box-shadow: 0 6px 14px rgb(44 33 58 / 8%); }
+.integration-visual--code i { position: absolute; width: 90px; height: 1px; background: #cbb8df; }
+.integration-visual--code i:nth-of-type(1) { top: 37px; left: 15%; transform: rotate(28deg); }
+.integration-visual--code i:nth-of-type(2) { bottom: 34px; left: 29%; transform: rotate(-25deg); }
+.integration-visual--code i:nth-of-type(3) { right: 10%; bottom: 42px; transform: rotate(18deg); }
+.integration-visual--chart { display: flex; align-items: flex-end; gap: 13px; padding: 20px 22px 29px; }
+.integration-visual--chart > div { position: absolute; top: 16px; left: 20px; display: grid; gap: 6px; color: #756d7d; font-size: 9px; }
+.integration-visual--chart strong { color: #34303a; font-size: 18px; }
+.integration-visual--chart > span { width: 12%; max-width: 32px; border-radius: 4px 4px 0 0; background: linear-gradient(180deg, #b69ad4, #7042a7); }
+.integration-visual--chart > span:nth-of-type(1) { height: 28%; }
+.integration-visual--chart > span:nth-of-type(2) { height: 48%; }
+.integration-visual--chart > span:nth-of-type(3) { height: 38%; }
+.integration-visual--chart > span:nth-of-type(4) { height: 75%; }
+.integration-visual--chart > span:nth-of-type(5) { height: 62%; }
+.integration-visual--chart small { position: absolute; right: 18px; bottom: 10px; color: #8a8290; font-size: 8px; }
+.integration-visual--phone > div { position: absolute; bottom: -30px; display: grid; width: 130px; height: 170px; justify-items: center; gap: 9px; padding: 25px 12px 10px; border: 5px solid #2d2933; border-radius: 22px 22px 0 0; background: #fff; box-shadow: 0 8px 18px rgb(40 30 52 / 12%); }
+.integration-visual--phone > div > span { position: absolute; top: 7px; width: 34px; height: 6px; border-radius: 5px; background: #2d2933; }
+.integration-visual--phone b { color: #625a69; font-size: 9px; }
+.integration-visual--phone i { display: grid; width: 43px; height: 43px; place-items: center; border-radius: 50%; background: var(--brand-soft); color: var(--brand); font-size: 22px; font-style: normal; }
+.integration-visual--phone small { color: #8d8694; font-size: 8px; }
+.integration-note { margin: 13px 0 0; color: #8b8491; font-size: 10px; text-align: right; }
+@media (max-width: 760px) { .section-heading--center { margin-bottom: 30px; } .audience-grid { grid-template-columns: 1fr; } .audience-card { min-height: 390px; padding: 20px; } .audience-card + .audience-card { border-top: 1px solid #ece8f0; border-left: 0; } .integration-note { text-align: left; line-height: 1.6; } }

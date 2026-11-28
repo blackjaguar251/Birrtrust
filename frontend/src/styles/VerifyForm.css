@@ -1,0 +1,29 @@
+.verify-wrap.shell { position: relative; z-index: 3; width: min(620px, calc(100% - 64px)); margin-top: 27px; }
+.verify-panel { padding: 0; border: 0; background: transparent; box-shadow: none; }
+.verify-panel__intro { display: none; }
+.verify-form { display: flex; gap: 0; min-height: 70px; margin: 0; padding: 0 0 0 24px; border: 1px solid #eeebf1; border-radius: 40px; background: #fff; box-shadow: 0 9px 28px rgb(43 32 59 / 8%); }
+.verify-form__input-wrap { display: flex; min-width: 0; min-height: 66px; flex: 1; align-items: center; gap: 12px; padding: 0 14px 0 0; border: 0; border-radius: 0; color: #849087; }
+.verify-form__input-wrap:focus-within { border: 0; box-shadow: none; }
+.verify-form__input-wrap > .icon { display: none; }
+.verify-form__input-wrap input:not([type=file]) { width: 100%; min-width: 0; height: 60px; border: 0; outline: 0; background: transparent; color: #30283a; font-size: 16px; }
+.verify-form__input-wrap input::placeholder { color: #89838f; }
+.verify-form__upload { display: inline-flex; flex: none; align-items: center; gap: 7px; padding: 8px 14px 8px 12px; border: 0; border-left: 1px solid #e8e3ed; background: transparent; color: var(--brand); font-size: 12px; font-weight: 600; cursor: pointer; }
+.verify-form__submit { min-width: 155px; min-height: 68px; margin: -1px; border-radius: 0 36px 36px 0; font-size: 16px; }
+.verify-panel__foot { display: flex; justify-content: center; gap: 15px; margin-top: 12px; color: #8a8490; font-size: 11px; }
+.verify-panel__foot span { display: inline-flex; align-items: center; gap: 6px; }
+.verify-panel__foot .icon { color: var(--brand); }
+.verify-form__message { max-width: 620px; margin: 13px auto 0; padding: 12px 18px; border: 1px solid #e5d9f2; border-radius: 8px; background: #fff; color: var(--brand-ink); font-size: 13px; line-height: 1.5; text-align: center; box-shadow: 0 5px 18px rgb(43 32 59 / 5%); }
+@media (max-width: 680px) {
+  .verify-wrap.shell { width: 100%; margin-top: 23px; }
+  .verify-form { min-height: 60px; padding-left: 17px; }
+  .verify-form__input-wrap { min-height: 58px; gap: 6px; }
+  .verify-form__input-wrap input:not([type=file]) { height: 54px; font-size: 13px; }
+  .verify-form__upload { padding-inline: 9px; font-size: 10px; }
+  .verify-form__submit { min-width: 94px; min-height: 58px; padding-inline: 12px; font-size: 13px; }
+  .verify-panel__foot { flex-direction: column; align-items: center; gap: 5px; }
+}
+@media (max-width: 420px) {
+  .verify-form { padding-left: 13px; }
+  .verify-form__upload span { display: none; }
+  .verify-form__submit { min-width: 82px; }
+}

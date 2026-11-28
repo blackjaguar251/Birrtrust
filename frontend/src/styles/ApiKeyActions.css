@@ -1,0 +1,145 @@
+.managed-key {
+  grid-template-columns: 36px minmax(0, 1fr) auto !important;
+  gap: 12px;
+}
+
+.key-actions {
+  display: flex;
+  grid-column: 3;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.key-action-button,
+.key-keep-button,
+.key-confirm-revoke {
+  min-height: 34px;
+  padding: 0 11px;
+  border: 1px solid #e7e1eb;
+  border-radius: 6px;
+  background: #fff;
+  color: #5e4b70;
+  cursor: pointer;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.key-action-button:hover,
+.key-keep-button:hover {
+  border-color: #cdb9df;
+  background: #faf7fc;
+}
+
+.key-action-button.key-revoke-button {
+  border-color: #f0d4d4;
+  color: #a4474b;
+}
+
+.key-action-button.key-revoke-button:hover {
+  border-color: #dfa8a9;
+  background: #fff7f7;
+}
+
+.key-reveal-form,
+.key-revealed,
+.key-revoke-confirm {
+  grid-column: 2 / -1;
+}
+
+.key-revoke-confirm {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 3px;
+  padding: 12px;
+  border: 1px solid #f0d4d4;
+  border-radius: 7px;
+  background: #fffafa;
+}
+
+.key-revoke-confirm > div {
+  display: grid;
+  gap: 4px;
+  margin-right: auto;
+}
+
+.key-revoke-confirm b {
+  color: #47363a;
+  font-size: 11px;
+}
+
+.key-revoke-confirm small {
+  color: #8e777b;
+  font-size: 10px;
+}
+
+.key-confirm-revoke {
+  border-color: #b8494d;
+  background: #b8494d;
+  color: #fff;
+}
+
+.key-confirm-revoke:hover {
+  background: #9f383d;
+}
+
+.key-confirm-revoke:disabled,
+.key-keep-button:disabled {
+  cursor: wait;
+  opacity: .6;
+}
+
+.dashboard-alert {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  align-items: center;
+  gap: 16px;
+  padding: 9px 11px;
+}
+
+.dashboard-alert button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1;
+}
+
+@media (max-width: 700px) {
+  .managed-key {
+    grid-template-columns: 34px minmax(0, 1fr) !important;
+    gap: 9px;
+  }
+
+  .key-actions {
+    grid-column: 2;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .key-actions .key-live {
+    display: none;
+  }
+
+  .key-reveal-form,
+  .key-revealed,
+  .key-revoke-confirm {
+    grid-column: 1 / -1;
+  }
+
+  .key-revoke-confirm {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .key-revoke-confirm > div {
+    width: 100%;
+  }
+}
