@@ -45,12 +45,17 @@ jobs:
           cp frontend/dist/index.html frontend/dist/login/index.html
           cp frontend/dist/index.html frontend/dist/signup/index.html
           cp frontend/dist/index.html frontend/dist/dashboard/index.html
+      - name: Stage frontend under the frontend path
+        run: |
+          mkdir -p site/frontend
+          cp -R frontend/dist/. site/
+          cp -R frontend/dist/. site/frontend/
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: frontend/dist
+          path: site
       - name: Deploy to Pages
         id: deployment
         uses: actions/deploy-pages@v4
