@@ -1,0 +1,7 @@
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body { cursor: none; }
+  body::before, body::after { position: fixed; z-index: 9999; pointer-events: none; content: ''; transform: translate(-50%, -50%); }
+  body::before { top: var(--cursor-y, -100px); left: var(--cursor-x, -100px); width: 8px; height: 8px; border-radius: 50%; background: #d5f477; box-shadow: 0 0 18px #d5f477, 0 0 34px rgb(213 244 119 / 45%); }
+  body::after { top: var(--cursor-y, -100px); left: var(--cursor-x, -100px); width: 34px; height: 34px; border: 1px solid rgb(255 143 92 / 80%); border-radius: 50%; box-shadow: 0 0 22px rgb(255 143 92 / 18%); transition: width .2s ease, height .2s ease; }
+  a:hover ~ *, button:hover ~ * { cursor: none; }
+}
