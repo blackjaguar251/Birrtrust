@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import Brand from '../Brand/Brand.jsx';
 import '../../styles/Dashboard.css';
 import '../../styles/ApiKeyActions.css';
-import { API_BASE } from '../../config/api.js';
+import { API_BASE, pagePath } from '../../config/api.js';
 const defaultPayload = '{\n  "metadata": {\n    "source": "dashboard-simulator"\n  }\n}';
 const menuItems = [
   { id: 'overview', icon: '◫', label: 'Dashboard' },
@@ -68,7 +68,7 @@ export default function Dashboard() {
   }, [authHeaders]);
 
   useEffect(() => {
-    if (!session) { window.location.href = '/login'; return; }
+    if (!session) { window.location.href = pagePath('login'); return; }
     loadData();
   }, [session, loadData]);
 
@@ -81,7 +81,7 @@ export default function Dashboard() {
   function signOut() {
     localStorage.removeItem('birrtrustUser');
     localStorage.removeItem('birrtrustSession');
-    window.location.href = '/';
+    window.location.href = pagePath();
   }
 
   async function createKey(event) {

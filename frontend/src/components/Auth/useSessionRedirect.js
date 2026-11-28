@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { API_BASE } from '../../config/api.js';
+import { API_BASE, pagePath } from '../../config/api.js';
 
 export default function useSessionRedirect() {
   const [checking, setChecking] = useState(() => Boolean(localStorage.getItem('birrtrustSession')));
@@ -16,7 +16,7 @@ export default function useSessionRedirect() {
         if (!current) return;
         if (response.ok && result.user) {
           localStorage.setItem('birrtrustUser', JSON.stringify(result.user));
-          window.location.replace('/dashboard');
+          window.location.replace(pagePath('dashboard'));
           return;
         }
         if (response.status === 401) {

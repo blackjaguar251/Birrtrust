@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import AuthLayout from './AuthLayout.jsx';
 import useSessionRedirect from './useSessionRedirect.js';
 import logo from '../../assets/logo/companylogo.png';
-import { API_BASE } from '../../config/api.js';
+import { API_BASE, pagePath } from '../../config/api.js';
 
 export default function LoginPage() {
   const checkingSession = useSessionRedirect();
@@ -22,7 +22,7 @@ export default function LoginPage() {
       if (!response.ok) throw new Error(result.message || 'Unable to sign in.');
       localStorage.setItem('birrtrustUser', JSON.stringify(result.user));
       localStorage.setItem('birrtrustSession', result.sessionToken);
-      window.location.href = '/dashboard';
+      window.location.href = pagePath('dashboard');
     } catch (error) { setMessage(error.message); }
     finally { setLoading(false); }
   }
