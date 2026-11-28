@@ -1,4 +1,5 @@
 name: Deploy frontend to GitHub Pages
+# Build and publish the Vite app from frontend/.
 
 on:
   push:
