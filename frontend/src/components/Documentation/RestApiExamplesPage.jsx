@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import Brand from '../Brand/Brand.jsx';
+import SiteHeader from '../SiteHeader/SiteHeader.jsx';
 import { API_BASE } from '../../config/api.js';
 import '../../styles/Documentation.css';
 
@@ -71,7 +71,7 @@ export default function RestApiExamplesPage() {
   }
 
   return <div className="docs-page">
-    <header className="docs-nav"><div className="docs-shell docs-nav__inner"><Brand /><a className="docs-nav__back" href="/">← Back to BirrTrust</a></div></header>
+    <SiteHeader />
     <main>
       <section className="docs-hero"><div className="docs-shell"><span className="docs-kicker">DEVELOPER CENTER · REST API</span><h1>Requests that<br /><em>just work.</em></h1><p>Ready-to-copy examples for sending a CBE receipt link and receiving normalized payment details.</p><div className="docs-hero__meta"><span><i /> POST /api/v1/verify</span><b>JSON</b><span>API key required</span></div></div></section>
       <section className="docs-layout docs-shell docs-examples-layout">

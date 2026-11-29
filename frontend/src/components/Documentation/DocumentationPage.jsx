@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import Brand from '../Brand/Brand.jsx';
+import SiteHeader from '../SiteHeader/SiteHeader.jsx';
 import { API_BASE } from '../../config/api.js';
 import '../../styles/Documentation.css';
 
@@ -61,7 +61,7 @@ export default function DocumentationPage({ mode = 'docs' }) {
   }
 
   return <div className="docs-page">
-    <header className="docs-nav"><div className="docs-shell docs-nav__inner"><Brand /><a className="docs-nav__back" href="/">← Back to BirrTrust</a></div></header>
+    <SiteHeader />
     <main>
       <section className="docs-hero"><div className="docs-shell"><span className="docs-kicker">DEVELOPER CENTER</span><h1>{restMode ? <>REST API<br /><em>examples.</em></> : <>Build on<br /><em>payment truth.</em></>}</h1><p>{restMode ? 'Copy a working request, change the receipt link, and ship your first verification call.' : 'One authenticated request turns a CBE receipt link into a clear, dependable payment result.'}</p><div className="docs-hero__meta"><span><i /> API operational</span><b>v1</b><span>JSON responses</span></div></div></section>
       <section className="docs-layout docs-shell">
