@@ -60,4 +60,38 @@
 .redesign-receipt:hover, .redesign-receipt:active { box-shadow: 0 42px 90px rgb(0 0 0 / 42%); transform: rotateY(180deg) rotate(3deg) scale(1.035); }
 @media (max-width: 600px) { .redesign-receipt { top: 22%; right: 0; width: 100%; padding: 20px; border-radius: 16px; }.redesign-bank-card__number { font-size: clamp(15px, 4vw, 19px); }.redesign-bank-card__holder b { font-size: 8px; } }
 @media (prefers-reduced-motion: reduce) { .redesign-receipt { transition: none; }.redesign-receipt:hover, .redesign-receipt:active { transform: rotate(3deg); } }
+@media (max-width: 760px) {
+  .redesign-bento__grid { grid-template-columns: minmax(0, 1fr); }
+  .redesign-bento-card--code { grid-row: auto; }
+  .redesign-bento-card { min-width: 0; min-height: 0; }
+  .redesign-bento-card pre { max-width: 100%; overflow-x: auto; font-size: 10px; }
+  .redesign-steps { grid-template-columns: minmax(0, 1fr); margin-top: 48px; }
+  .redesign-step, .redesign-step + .redesign-step { padding: 22px 30px 22px 0; border-right: 0; border-bottom: 1px solid #d8cedf; }
+  .redesign-step + .redesign-step { padding-left: 0; }
+  .redesign-step:last-child { border-bottom: 0; }
+}
+@media (max-width: 600px) {
+  .redesign-shell { width: calc(100% - 32px); }
+  .redesign-nav__inner { min-height: 72px; gap: 12px; }
+  .redesign-hero__grid { min-height: 0; gap: 20px; padding-top: 56px; }
+  .redesign-hero h1 { font-size: clamp(42px, 12vw, 58px); }
+  .redesign-hero__lead { font-size: 15px; }
+  .redesign-hero__actions { flex-wrap: wrap; gap: 18px; margin-top: 25px; }
+  .redesign-hero__trust { flex-wrap: wrap; gap: 9px; margin-top: 35px; }
+  .redesign-hero__visual { min-height: 430px; }
+  .redesign-status-card { top: 8%; right: 2%; font-size: 8px; }
+  .redesign-status-card strong { font-size: 13px; }
+  .redesign-floating-chip { padding: 10px 11px; font-size: 17px; }
+  .redesign-floating-chip--top { top: 27%; left: -2%; }
+  .redesign-floating-chip--bottom { right: -1%; bottom: 5%; }
+  .redesign-section--light, .redesign-bento, .redesign-verify, .redesign-final { padding-top: 76px; padding-bottom: 76px; }
+  .redesign-section-heading > p, .redesign-bento__intro > p { font-size: 13px; }
+  .redesign-bento__grid { gap: 12px; margin-top: 38px; }
+  .redesign-bento-card { padding: 22px; }
+  .redesign-bento-card pre { margin: 22px 0 17px; padding: 14px; font-size: 9px; }
+  .redesign-mini-chart { margin-top: 35px; }
+  .redesign-final__box { min-height: 320px; padding: 36px 24px; }
+  .redesign-footer__inner { min-height: 0; flex-wrap: wrap; gap: 12px 20px; padding-top: 22px; padding-bottom: 22px; font-size: 10px; }
+  .redesign-footer__inner .brand { width: 100%; margin-right: 0; }
+}
 
