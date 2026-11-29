@@ -33,7 +33,7 @@
 .redesign-nav__dropdown--portal { position: fixed !important; z-index: 10000; top: auto; right: auto; display: grid !important; width: min(440px, calc(100vw - 32px)); grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 10px; border: 1px solid rgb(255 255 255 / 13%); border-radius: 12px; background: #302942; box-shadow: 0 22px 55px rgb(0 0 0 / 42%); }
 .redesign-nav__dropdown--portal a { min-height: 86px; align-content: center; padding: 16px; }
 @media (max-width: 600px) { .redesign-nav__dropdown--portal { grid-template-columns: 1fr; gap: 2px; padding: 8px; }.redesign-nav__dropdown--portal a { min-height: 64px; } }
-.redesign-receipt { top: 25%; right: 8%; display: flex; width: min(440px, 86%); aspect-ratio: 1.586 / 1; flex-direction: column; justify-content: space-between; padding: 25px 27px; overflow: hidden; border: 1px solid rgb(255 255 255 / 28%); border-radius: 20px; background: linear-gradient(130deg, #604780 0%, #392b50 48%, #211a30 100%); box-shadow: 0 32px 75px rgb(0 0 0 / 38%), inset 0 1px 0 rgb(255 255 255 / 22%); transform: rotate(3deg); transform-style: preserve-3d; transition: transform .85s cubic-bezier(.2,.75,.25,1), box-shadow .4s ease; cursor: pointer; }
+.redesign-receipt { top: 25%; right: 8%; display: flex; width: min(440px, 86%); aspect-ratio: 1.586 / 1; flex-direction: column; justify-content: space-between; padding: 25px 27px; overflow: hidden; border: 1px solid rgb(255 255 255 / 28%); border-radius: 20px; background: linear-gradient(130deg, #604780 0%, #392b50 48%, #211a30 100%); box-shadow: 0 32px 75px rgb(0 0 0 / 38%), inset 0 1px 0 rgb(255 255 255 / 22%); transform: rotate(3deg); transform-style: preserve-3d; transition: transform 1.35s cubic-bezier(.22,.72,.22,1), box-shadow .55s ease; cursor: pointer; }
 .redesign-hero__visual { perspective: 1400px; }
 .redesign-receipt::before { position: absolute; z-index: 0; inset: 0; pointer-events: none; border-radius: inherit; backface-visibility: hidden; background: radial-gradient(ellipse at 90% 8%, rgb(213 177 255 / 25%), transparent 35%), linear-gradient(115deg, transparent 28%, rgb(255 255 255 / 5%) 48%, transparent 68%); content: ''; transform: translateZ(1px); }
 .redesign-receipt::after { position: absolute; z-index: 3; inset: 0; display: grid; place-items: center; padding: 28px; border: 1px solid rgb(255 255 255 / 20%); border-radius: inherit; backface-visibility: hidden; background: radial-gradient(circle at 90% 10%, rgb(183 140 255 / 32%), transparent 34%), linear-gradient(145deg, #46345f, #211a2c 70%); color: #fff; content: 'BIRRTRUST  ·  PAYMENT NETWORK\A\ASECURE PAYMENT VERIFICATION\A\AREFERENCE  FT26550GV9W7'; font-size: 12px; font-weight: 700; letter-spacing: .15em; line-height: 1.9; text-align: center; white-space: pre-wrap; transform: rotateY(180deg) translateZ(2px); }
@@ -57,9 +57,10 @@
 .redesign-bank-card__amount { justify-items: end; }
 .redesign-bank-card__amount b { color: #fff; font-size: 19px; letter-spacing: -.04em; white-space: nowrap; }
 .redesign-bank-card__amount b span { color: rgb(255 255 255 / 65%); font-size: 9px; letter-spacing: .08em; }
-.redesign-receipt:hover, .redesign-receipt:active { box-shadow: 0 42px 90px rgb(0 0 0 / 42%); transform: rotateY(180deg) rotate(3deg) scale(1.035); }
+.redesign-receipt:focus-visible { outline: 2px solid #d5a4ff; outline-offset: 5px; }
+.redesign-receipt.is-flipped { box-shadow: 0 42px 90px rgb(0 0 0 / 42%); transform: rotateY(180deg) rotate(3deg) scale(1.025); }
 @media (max-width: 600px) { .redesign-receipt { top: 22%; right: 0; width: 100%; padding: 20px; border-radius: 16px; }.redesign-bank-card__number { font-size: clamp(15px, 4vw, 19px); }.redesign-bank-card__holder b { font-size: 8px; } }
-@media (prefers-reduced-motion: reduce) { .redesign-receipt { transition: none; }.redesign-receipt:hover, .redesign-receipt:active { transform: rotate(3deg); } }
+@media (prefers-reduced-motion: reduce) { .redesign-receipt { transition: none; }.redesign-receipt.is-flipped { transform: rotate(3deg); } }
 @media (max-width: 760px) {
   .redesign-bento__grid { grid-template-columns: minmax(0, 1fr); }
   .redesign-bento-card--code { grid-row: auto; }
