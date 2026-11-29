@@ -55,6 +55,7 @@ export default function SiteHeader() {
           <button ref={developerButton} type="button" aria-expanded={developerOpen} aria-haspopup="true" onClick={() => setDeveloperOpen((open) => !open)}>Developers</button>
         </div>
         <a href={pagePath('#providers')} onClick={closeMenus}>Providers</a>
+        <a href={pagePath('#contact')} onClick={closeMenus}>Contact Us</a>
         <a className="redesign-nav__login" href={pagePath('login')} onClick={closeMenus}>Sign in</a>
         <a className="redesign-button redesign-button--nav" href={pagePath('login')} onClick={closeMenus}>Get started <span>↗</span></a>
       </nav>
