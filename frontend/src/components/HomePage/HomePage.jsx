@@ -55,7 +55,8 @@ export default function HomePage() {
       const bounds = button?.getBoundingClientRect();
       if (!bounds) return;
       const menuWidth = Math.min(440, window.innerWidth - 32);
-      setDeveloperMenuPosition({ top: bounds.bottom + 12, left: Math.min(Math.max(16, bounds.right - menuWidth), window.innerWidth - menuWidth - 16) });
+      const centeredLeft = bounds.left + bounds.width / 2 - menuWidth / 2;
+      setDeveloperMenuPosition({ top: bounds.bottom + 12, left: Math.min(Math.max(16, centeredLeft), window.innerWidth - menuWidth - 16) });
     };
     const closeMenu = (event) => {
       const button = document.querySelector('.redesign-nav__menu > button');
