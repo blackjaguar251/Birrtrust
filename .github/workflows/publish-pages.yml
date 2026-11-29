@@ -16,18 +16,15 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - name: Install frontend dependencies
@@ -41,10 +38,11 @@ jobs:
       - name: Add SPA fallback for frontend routes
         run: |
           cp frontend/dist/index.html frontend/dist/404.html
-          mkdir -p frontend/dist/login frontend/dist/signup frontend/dist/dashboard
+          mkdir -p frontend/dist/login frontend/dist/signup frontend/dist/dashboard frontend/dist/admin
           cp frontend/dist/index.html frontend/dist/login/index.html
           cp frontend/dist/index.html frontend/dist/signup/index.html
           cp frontend/dist/index.html frontend/dist/dashboard/index.html
+          cp frontend/dist/index.html frontend/dist/admin/index.html
       - name: Stage frontend under the frontend path
         run: |
           mkdir -p site/frontend
@@ -53,9 +51,17 @@ jobs:
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
