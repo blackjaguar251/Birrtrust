@@ -22,6 +22,7 @@
 .redesign-provider-rail__inner { overflow: hidden; }
 @keyframes provider-slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .redesign-provider-logos__track { animation: none; } }
+@media (min-width: 901px) { .redesign-nav__menu.is-open { display: grid; align-self: stretch; align-content: center; }.redesign-nav__menu.is-open .redesign-nav__dropdown { position: static; display: grid; margin-top: 8px; } }
 .redesign-home { position: relative; }
 .redesign-home::before { position: fixed; z-index: 0; inset: 0; pointer-events: none; content: ''; opacity: .7; background: radial-gradient(circle at 12% 18%, rgb(139 92 246 / 15%), transparent 24%), radial-gradient(circle at 88% 52%, rgb(192 132 252 / 13%), transparent 28%); }
 .redesign-home > * { position: relative; z-index: 1; }
