@@ -3,6 +3,7 @@ import LoginPage from './components/Auth/LoginPage.jsx';
 import SignupPage from './components/Auth/SignupPage.jsx';
 import Dashboard from './components/Dashboard/Dashboard.jsx';
 import HomePage from './components/HomePage/HomePage.jsx';
+import DocumentationPage from './components/Documentation/DocumentationPage.jsx';
 import { APP_BASE } from './config/api.js';
 
 export default function App() {
@@ -13,6 +14,10 @@ export default function App() {
       ? '/signup'
       : pathname.endsWith('/dashboard')
         ? '/dashboard'
+        : pathname.endsWith('/docs')
+          ? '/docs'
+          : pathname.endsWith('/rest-api')
+            ? '/rest-api'
         : pathname === APP_BASE.replace(/\/+$/, '') || pathname === ''
           ? '/'
           : pathname;
@@ -20,6 +25,8 @@ export default function App() {
   if (path === '/login') return <LoginPage />;
   if (path === '/signup') return <SignupPage />;
   if (path === '/dashboard') return <Dashboard />;
+  if (path === '/docs') return <DocumentationPage mode="docs" />;
+  if (path === '/rest-api') return <DocumentationPage mode="rest" />;
 
   return <HomePage />;
 }
