@@ -33,14 +33,31 @@
 .redesign-nav__dropdown--portal { position: fixed !important; z-index: 10000; top: auto; right: auto; display: grid !important; width: min(440px, calc(100vw - 32px)); grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 10px; border: 1px solid rgb(255 255 255 / 13%); border-radius: 12px; background: #302942; box-shadow: 0 22px 55px rgb(0 0 0 / 42%); }
 .redesign-nav__dropdown--portal a { min-height: 86px; align-content: center; padding: 16px; }
 @media (max-width: 600px) { .redesign-nav__dropdown--portal { grid-template-columns: 1fr; gap: 2px; padding: 8px; }.redesign-nav__dropdown--portal a { min-height: 64px; } }
-.redesign-nav__menu > button span { display: none; }
-.redesign-receipt { overflow: hidden; border: 1px solid rgb(255 255 255 / 25%); background: linear-gradient(135deg, #3f3154 0%, #241b33 50%, #573d78 100%); transform-style: preserve-3d; transition: transform .85s cubic-bezier(.2,.75,.25,1), box-shadow .4s ease; cursor: pointer; }
+.redesign-receipt { top: 25%; right: 8%; display: flex; width: min(440px, 86%); aspect-ratio: 1.586 / 1; flex-direction: column; justify-content: space-between; padding: 25px 27px; overflow: hidden; border: 1px solid rgb(255 255 255 / 28%); border-radius: 20px; background: linear-gradient(130deg, #604780 0%, #392b50 48%, #211a30 100%); box-shadow: 0 32px 75px rgb(0 0 0 / 38%), inset 0 1px 0 rgb(255 255 255 / 22%); transform: rotate(3deg); transform-style: preserve-3d; transition: transform .85s cubic-bezier(.2,.75,.25,1), box-shadow .4s ease; cursor: pointer; }
 .redesign-hero__visual { perspective: 1400px; }
-.redesign-receipt::before { position: absolute; z-index: 2; top: 28px; right: 25px; color: #f5eaff; content: 'BIRRTRUST'; font-size: 10px; font-weight: 800; letter-spacing: .18em; text-shadow: 0 1px 8px rgb(0 0 0 / 28%); backface-visibility: hidden; transform: translateZ(3px); }
-.redesign-receipt::after { position: absolute; z-index: 1; inset: 0; display: flex; align-items: flex-end; padding: 30px; border: 1px solid rgb(255 255 255 / 20%); border-radius: inherit; backface-visibility: hidden; background: radial-gradient(circle at 90% 10%, rgb(183 140 255 / 32%), transparent 34%), linear-gradient(145deg, #46345f, #211a2c 70%); color: #fff; content: 'BIRRTRUST  ·  PAYMENT NETWORK\A\A••••  ••••  ••••  1378\A\ASECURE PAYMENT VERIFICATION'; font-size: 14px; font-weight: 700; letter-spacing: .14em; line-height: 1.8; white-space: pre-wrap; transform: rotateY(180deg) translateZ(1px); }
-.redesign-receipt__head .redesign-check { margin-right: 100px; }
-.redesign-receipt > * { backface-visibility: hidden; transform: translateZ(2px); }
+.redesign-receipt::before { position: absolute; z-index: 0; inset: 0; pointer-events: none; border-radius: inherit; backface-visibility: hidden; background: radial-gradient(ellipse at 90% 8%, rgb(213 177 255 / 25%), transparent 35%), linear-gradient(115deg, transparent 28%, rgb(255 255 255 / 5%) 48%, transparent 68%); content: ''; transform: translateZ(1px); }
+.redesign-receipt::after { position: absolute; z-index: 3; inset: 0; display: grid; place-items: center; padding: 28px; border: 1px solid rgb(255 255 255 / 20%); border-radius: inherit; backface-visibility: hidden; background: radial-gradient(circle at 90% 10%, rgb(183 140 255 / 32%), transparent 34%), linear-gradient(145deg, #46345f, #211a2c 70%); color: #fff; content: 'BIRRTRUST  ·  PAYMENT NETWORK\A\ASECURE PAYMENT VERIFICATION\A\AREFERENCE  FT26550GV9W7'; font-size: 12px; font-weight: 700; letter-spacing: .15em; line-height: 1.9; text-align: center; white-space: pre-wrap; transform: rotateY(180deg) translateZ(2px); }
+.redesign-bank-card__top, .redesign-bank-card__chip-row, .redesign-bank-card__number, .redesign-bank-card__bottom { position: relative; z-index: 1; backface-visibility: hidden; transform: translateZ(4px); }
+.redesign-bank-card__top, .redesign-bank-card__brand, .redesign-bank-card__bottom { display: flex; align-items: center; justify-content: space-between; }
+.redesign-bank-card__brand { justify-content: flex-start; gap: 10px; }
+.redesign-bank-card__mark { display: grid; width: 37px; height: 37px; flex: 0 0 auto; place-items: center; border-radius: 11px; background: linear-gradient(145deg, #d5a4ff, #a978ee); color: #21172c; font-size: 21px; font-weight: 900; }
+.redesign-bank-card__brand > span:last-child, .redesign-bank-card__holder, .redesign-bank-card__amount { display: grid; gap: 4px; }
+.redesign-bank-card__brand b { color: #fff; font-size: 16px; letter-spacing: -.03em; }
+.redesign-bank-card__brand small, .redesign-bank-card__holder small, .redesign-bank-card__amount small { color: rgb(255 255 255 / 58%); font-size: 8px; font-weight: 700; letter-spacing: .14em; }
+.redesign-bank-card__status { display: inline-flex; align-items: center; gap: 7px; color: #d9f4a0; font-size: 8px; font-weight: 800; letter-spacing: .1em; }
+.redesign-bank-card__status i { width: 7px; height: 7px; border-radius: 50%; background: #c7ef83; box-shadow: 0 0 12px rgb(199 239 131 / 80%); }
+.redesign-bank-card__chip-row { display: flex; align-items: center; gap: 13px; margin-top: auto; }
+.redesign-bank-card__chip { position: relative; width: 40px; height: 30px; overflow: hidden; border: 1px solid rgb(255 255 255 / 42%); border-radius: 6px; background: linear-gradient(135deg, #f2e2a9, #b9a064 48%, #e5d398); box-shadow: inset 0 0 0 1px rgb(70 56 30 / 18%); }
+.redesign-bank-card__chip::before { position: absolute; inset: 0; background: linear-gradient(90deg, transparent 31%, rgb(92 71 36 / 40%) 32%, transparent 35%, transparent 65%, rgb(92 71 36 / 40%) 66%, transparent 69%), linear-gradient(0deg, transparent 31%, rgb(92 71 36 / 40%) 32%, transparent 35%, transparent 65%, rgb(92 71 36 / 40%) 66%, transparent 69%); content: ''; }
+.redesign-bank-card__contactless { color: rgb(255 255 255 / 76%); font-size: 18px; font-weight: 700; letter-spacing: -.18em; transform: rotate(90deg); }
+.redesign-bank-card__number { margin-top: 13px; color: #fff; font-size: clamp(17px, 1.8vw, 21px); font-weight: 600; letter-spacing: .1em; white-space: nowrap; }
+.redesign-bank-card__number span { color: rgb(255 255 255 / 78%); }
+.redesign-bank-card__bottom { align-items: flex-end; gap: 14px; margin-top: 15px; }
+.redesign-bank-card__holder b { color: #fff; font-size: 9px; letter-spacing: .09em; white-space: nowrap; }
+.redesign-bank-card__amount { justify-items: end; }
+.redesign-bank-card__amount b { color: #fff; font-size: 19px; letter-spacing: -.04em; white-space: nowrap; }
+.redesign-bank-card__amount b span { color: rgb(255 255 255 / 65%); font-size: 9px; letter-spacing: .08em; }
 .redesign-receipt:hover, .redesign-receipt:active { box-shadow: 0 42px 90px rgb(0 0 0 / 42%); transform: rotateY(180deg) rotate(3deg) scale(1.035); }
-.redesign-receipt__amount::before { display: inline-block; width: 34px; height: 25px; margin-right: 14px; border: 1px solid rgb(255 255 255 / 32%); border-radius: 5px; background: linear-gradient(135deg, #e7d7a0, #a99661 48%, #e9dcae); box-shadow: inset 0 0 0 1px rgb(68 55 35 / 20%); content: ''; vertical-align: 8px; }
+@media (max-width: 600px) { .redesign-receipt { top: 22%; right: 0; width: 100%; padding: 20px; border-radius: 16px; }.redesign-bank-card__number { font-size: clamp(15px, 4vw, 19px); }.redesign-bank-card__holder b { font-size: 8px; } }
 @media (prefers-reduced-motion: reduce) { .redesign-receipt { transition: none; }.redesign-receipt:hover, .redesign-receipt:active { transform: rotate(3deg); } }
 
