@@ -48,7 +48,6 @@ export default function SiteHeader() {
       <Brand />
       <button className="redesign-nav__toggle" type="button" onClick={() => setMobileOpen((open) => !open)} aria-label={mobileOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={mobileOpen}>{mobileOpen ? '×' : '☰'}</button>
       <nav className={`redesign-nav__links${mobileOpen ? ' is-open' : ''}`} aria-label="Main navigation">
-        <a href={pagePath('#product')} onClick={closeMenus}>Product</a>
         <a href={pagePath('#pricing')} onClick={closeMenus}>Pricing</a>
         <a href={pagePath('#how-it-works')} onClick={closeMenus}>How it works</a>
         <div className={`redesign-nav__menu${developerOpen ? ' is-open' : ''}`}>
