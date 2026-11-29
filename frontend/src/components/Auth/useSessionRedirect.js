@@ -16,7 +16,7 @@ export default function useSessionRedirect() {
         if (!current) return;
         if (response.ok && result.user) {
           localStorage.setItem('birrtrustUser', JSON.stringify(result.user));
-          window.location.replace(pagePath('dashboard'));
+          window.location.replace(pagePath(result.user.role === 'admin' ? 'admin' : 'dashboard'));
           return;
         }
         if (response.status === 401) {

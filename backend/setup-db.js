@@ -35,8 +35,10 @@ try {
     name VARCHAR(120) NOT NULL,
     email VARCHAR(255) UNIQUE NOT NULL,
     password_hash TEXT NOT NULL,
+    role VARCHAR(20) NOT NULL DEFAULT 'user',
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
   )`);
+  await app.query("ALTER TABLE users ADD COLUMN IF NOT EXISTS role VARCHAR(20) NOT NULL DEFAULT 'user'");
   await app.query('GRANT ALL ON TABLE users TO birrtrust_app');
   const passwordHash = await hashPassword('12811281');
   await app.query(`INSERT INTO users (name, email, password_hash)

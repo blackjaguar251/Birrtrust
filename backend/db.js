@@ -18,9 +18,11 @@ export async function initializeDatabase() {
       name VARCHAR(120) NOT NULL,
       email VARCHAR(255) UNIQUE NOT NULL,
       password_hash TEXT NOT NULL,
+      role VARCHAR(20) NOT NULL DEFAULT 'user',
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     )
   `);
+  await pool.query("ALTER TABLE users ADD COLUMN IF NOT EXISTS role VARCHAR(20) NOT NULL DEFAULT 'user'");
   await pool.query(`
     CREATE TABLE IF NOT EXISTS api_keys (
       id BIGSERIAL PRIMARY KEY,

@@ -2,6 +2,7 @@ import React from 'react';
 import LoginPage from './components/Auth/LoginPage.jsx';
 import SignupPage from './components/Auth/SignupPage.jsx';
 import Dashboard from './components/Dashboard/Dashboard.jsx';
+import AdminDashboard from './components/AdminDashboard/AdminDashboard.jsx';
 import HomePage from './components/HomePage/HomePage.jsx';
 import DocumentationPage from './components/Documentation/DocumentationPage.jsx';
 import RestApiExamplesPage from './components/Documentation/RestApiExamplesPage.jsx';
@@ -15,6 +16,8 @@ export default function App() {
       ? '/signup'
       : pathname.endsWith('/dashboard')
         ? '/dashboard'
+        : pathname.endsWith('/admin')
+          ? '/admin'
         : pathname.endsWith('/docs')
           ? '/docs'
           : pathname.endsWith('/rest-api')
@@ -26,6 +29,7 @@ export default function App() {
   if (path === '/login') return <LoginPage />;
   if (path === '/signup') return <SignupPage />;
   if (path === '/dashboard') return <Dashboard />;
+  if (path === '/admin') return <AdminDashboard />;
   if (path === '/docs') return <DocumentationPage mode="docs" />;
   if (path === '/rest-api') return <RestApiExamplesPage />;
 

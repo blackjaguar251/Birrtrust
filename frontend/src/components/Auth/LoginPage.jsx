@@ -22,7 +22,7 @@ export default function LoginPage() {
       if (!response.ok) throw new Error(result.message || 'Unable to sign in.');
       localStorage.setItem('birrtrustUser', JSON.stringify(result.user));
       localStorage.setItem('birrtrustSession', result.sessionToken);
-      window.location.href = pagePath('dashboard');
+      window.location.href = pagePath(result.user.role === 'admin' ? 'admin' : 'dashboard');
     } catch (error) { setMessage(error.message); }
     finally { setLoading(false); }
   }

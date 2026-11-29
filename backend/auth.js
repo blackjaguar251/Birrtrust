@@ -46,7 +46,7 @@ export function registerAuthRoutes(app) {
     const userId = getSessionUserId(request);
     if (!userId) return response.status(401).json({ message: 'Session is missing or expired.' });
     try {
-      const result = await pool.query('SELECT id, name, email FROM users WHERE id = $1', [userId]);
+      const result = await pool.query('SELECT id, name, email, role FROM users WHERE id = $1', [userId]);
       if (!result.rowCount) return response.status(401).json({ message: 'Session is no longer valid.' });
       return response.json({ user: result.rows[0] });
     } catch (error) {
@@ -63,7 +63,7 @@ export function registerAuthRoutes(app) {
     try {
       const passwordHash = await hashPassword(password);
       const result = await pool.query(
-        'INSERT INTO users (name, email, password_hash) VALUES ($1, LOWER($2), $3) RETURNING id, name, email',
+        'INSERT INTO users (name, email, password_hash) VALUES ($1, LOWER($2), $3) RETURNING id, name, email, role',
         [name.trim(), email.trim(), passwordHash],
       );
       return response.status(201).json({ user: result.rows[0] });
@@ -78,13 +78,27 @@ export function registerAuthRoutes(app) {
     const { email, password } = request.body || {};
     if (!email?.trim() || !password) return response.status(400).json({ message: 'Email and password are required.' });
     try {
-      const result = await pool.query('SELECT id, name, email, password_hash FROM users WHERE email = LOWER($1)', [email.trim()]);
+      const result = await pool.query('SELECT id, name, email, password_hash, role FROM users WHERE email = LOWER($1)', [email.trim()]);
       const user = result.rows[0];
       if (!user || !(await verifyPassword(password, user.password_hash))) return response.status(401).json({ message: 'Invalid email or password.' });
-      return response.json({ user: { id: user.id, name: user.name, email: user.email }, sessionToken: signSession(user.id) });
+      return response.json({ user: { id: user.id, name: user.name, email: user.email, role: user.role }, sessionToken: signSession(user.id) });
     } catch (error) {
       console.error('Login failed:', error);
       return response.status(500).json({ message: 'Unable to sign in right now.' });
     }
   });
+}
+
+export async function ensureAdminAccount() {
+  const email = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+  const password = process.env.ADMIN_PASSWORD;
+  if (!email || !password) {
+    console.warn('Admin bootstrap skipped: set ADMIN_EMAIL and ADMIN_PASSWORD in the backend environment.');
+    return;
+  }
+  const passwordHash = await hashPassword(password);
+  await pool.query(`INSERT INTO users (name, email, password_hash, role)
+    VALUES ('BirrTrust Admin', $1, $2, 'admin')
+    ON CONFLICT (email) DO UPDATE
+    SET name = EXCLUDED.name, password_hash = EXCLUDED.password_hash, role = 'admin'`, [email, passwordHash]);
 }
