@@ -3,7 +3,7 @@ import Brand from '../Brand/Brand.jsx';
 import '../../styles/Dashboard.css';
 import '../../styles/ApiKeyActions.css';
 import { API_BASE, pagePath } from '../../config/api.js';
-const defaultPayload = '{\n  "metadata": {\n    "source": "dashboard-simulator"\n  }\n}';
+const defaultPayload = '{\n  "transactionLink": "",\n  "metadata": {\n    "source": "dashboard-simulator"\n  }\n}';
 const menuItems = [
   { id: 'overview', icon: '◫', label: 'Dashboard' },
   { id: 'developer', icon: '⌘', label: 'Developer account' },
@@ -17,6 +17,18 @@ function extractTransactionId(value) {
     catch { return ''; }
   }
   return input;
+}
+
+function addTransactionLinkToPayload(payloadText, transactionLink) {
+  try {
+    const requestData = JSON.parse(payloadText);
+    if (!requestData || Array.isArray(requestData) || typeof requestData !== 'object') return payloadText;
+    const { transactionLink: _existingLink, ...additionalData } = requestData;
+    return JSON.stringify({ transactionLink, ...additionalData }, null, 2);
+  } catch {
+    // Keep the user's in-progress JSON intact until it becomes valid again.
+    return payloadText;
+  }
 }
 
 async function readJson(response) {
@@ -224,7 +236,7 @@ export default function Dashboard() {
             <form className="dashboard-panel simulator-form" onSubmit={runSimulation}>
               <div className="sim-section-heading"><span>01</span><div><b>Request setup</b><small>Configure your API call</small></div></div>
               <label htmlFor="sim-api-key">API key</label><div className="sim-key-field"><input id="sim-api-key" type="password" autoComplete="off" value={simulatorKey} onChange={(event) => setSimulatorKey(event.target.value)} placeholder="bt_live_••••••••••••" /><button type="button" onClick={() => setActivePage('developer')}>Manage</button></div>
-              <label htmlFor="sim-transaction">Transaction ID or receipt link</label><input id="sim-transaction" value={transactionInput} onChange={(event) => setTransactionInput(event.target.value)} placeholder="v2-… or paste the CBE receipt URL" />
+              <label htmlFor="sim-transaction">Transaction ID or receipt link</label><input id="sim-transaction" value={transactionInput} onChange={(event) => { const value = event.target.value; setTransactionInput(value); setPayload((current) => addTransactionLinkToPayload(current, value)); }} placeholder="v2-… or paste the CBE receipt URL" />
               <div className="sim-json-label"><label htmlFor="sim-payload">Additional JSON body</label><span>JSON</span></div><textarea id="sim-payload" spellCheck="false" value={payload} onChange={(event) => setPayload(event.target.value)} />
               <small className="sim-help">The transaction ID is added automatically. The submitted host is always fixed by BirrTrust.</small>
               <button className="sim-send-button" type="submit" disabled={simulating}>{simulating ? 'Sending request…' : '▶  Send request'}</button>
