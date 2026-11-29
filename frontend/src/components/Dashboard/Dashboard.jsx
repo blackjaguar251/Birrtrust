@@ -3,7 +3,7 @@ import Brand from '../Brand/Brand.jsx';
 import '../../styles/Dashboard.css';
 import '../../styles/ApiKeyActions.css';
 import { API_BASE, pagePath } from '../../config/api.js';
-const defaultPayload = '{\n  "transactionLink": "",\n  "metadata": {\n    "source": "dashboard-simulator"\n  }\n}';
+const defaultPayload = '{\n  "transactionLink": ""\n}';
 const menuItems = [
   { id: 'overview', icon: '◫', label: 'Dashboard' },
   { id: 'developer', icon: '⌘', label: 'Developer account' },
@@ -238,7 +238,7 @@ export default function Dashboard() {
               <label htmlFor="sim-api-key">API key</label><div className="sim-key-field"><input id="sim-api-key" type="password" autoComplete="off" value={simulatorKey} onChange={(event) => setSimulatorKey(event.target.value)} placeholder="bt_live_••••••••••••" /><button type="button" onClick={() => setActivePage('developer')}>Manage</button></div>
               <label htmlFor="sim-transaction">Transaction ID or receipt link</label><input id="sim-transaction" value={transactionInput} onChange={(event) => { const value = event.target.value; setTransactionInput(value); setPayload((current) => addTransactionLinkToPayload(current, value)); }} placeholder="v2-… or paste the CBE receipt URL" />
               <div className="sim-json-label"><label htmlFor="sim-payload">Additional JSON body</label><span>JSON</span></div><textarea id="sim-payload" spellCheck="false" value={payload} onChange={(event) => setPayload(event.target.value)} />
-              <small className="sim-help">The transaction ID is added automatically. The submitted host is always fixed by BirrTrust.</small>
+              <small className="sim-help">The transaction link is kept in sync with the field above. Your API key is sent as the x-api-key header.</small>
               <button className="sim-send-button" type="submit" disabled={simulating}>{simulating ? 'Sending request…' : '▶  Send request'}</button>
             </form>
             <section className="dashboard-panel callback-panel"><div className="callback-heading"><div className="sim-section-heading"><span>02</span><div><b>Callback response</b><small>The server response appears here</small></div></div>{callback && <span className={callback.status >= 200 && callback.status < 300 ? 'response-status response-status--ok' : 'response-status response-status--bad'}>{callback.status || 'ERR'} {callback.status >= 200 && callback.status < 300 ? 'OK' : 'ERROR'}</span>}</div>{callback ? <><div className="callback-meta"><span>application/json</span><button type="button" onClick={() => copyText(JSON.stringify(callback.body, null, 2))}>Copy response</button></div><pre className="callback-code">{JSON.stringify(callback.body, null, 2)}</pre></> : <div className="callback-empty"><span>⌁</span><b>Waiting for a request</b><small>Send a request to see its status and JSON response.</small></div>}</section>
