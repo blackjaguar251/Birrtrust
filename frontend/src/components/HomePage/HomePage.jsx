@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import Brand from '../Brand/Brand.jsx';
 import cbeLogo from '../../assets/logo/cbe.jfif';
 import telebirrLogo from '../../assets/logo/tele birr.jfif';
@@ -41,10 +42,37 @@ function getReceiptId(value) {
 export default function HomePage() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [developerMenuOpen, setDeveloperMenuOpen] = useState(false);
+  const [developerMenuPosition, setDeveloperMenuPosition] = useState(null);
   const [reference, setReference] = useState('');
   const [demoMessage, setDemoMessage] = useState('');
   const [receiptResult, setReceiptResult] = useState(null);
   const [checkingReceipt, setCheckingReceipt] = useState(false);
+
+  useEffect(() => {
+    if (!developerMenuOpen) return undefined;
+    const updateMenuPosition = () => {
+      const button = document.querySelector('.redesign-nav__menu > button');
+      const bounds = button?.getBoundingClientRect();
+      if (!bounds) return;
+      const menuWidth = Math.min(440, window.innerWidth - 32);
+      setDeveloperMenuPosition({ top: bounds.bottom + 12, left: Math.min(Math.max(16, bounds.right - menuWidth), window.innerWidth - menuWidth - 16) });
+    };
+    const closeMenu = (event) => {
+      const button = document.querySelector('.redesign-nav__menu > button');
+      if (event.key === 'Escape' || (event.type === 'pointerdown' && !button?.contains(event.target) && !document.querySelector('.redesign-nav__dropdown--portal')?.contains(event.target))) setDeveloperMenuOpen(false);
+    };
+    updateMenuPosition();
+    window.addEventListener('resize', updateMenuPosition);
+    window.addEventListener('scroll', updateMenuPosition, true);
+    document.addEventListener('keydown', closeMenu);
+    document.addEventListener('pointerdown', closeMenu);
+    return () => {
+      window.removeEventListener('resize', updateMenuPosition);
+      window.removeEventListener('scroll', updateMenuPosition, true);
+      document.removeEventListener('keydown', closeMenu);
+      document.removeEventListener('pointerdown', closeMenu);
+    };
+  }, [developerMenuOpen]);
 
   async function runDemo(event) {
     event.preventDefault();
@@ -66,6 +94,7 @@ export default function HomePage() {
     <header className="redesign-nav">
       <div className="redesign-shell redesign-nav__inner"><Brand /><button className="redesign-nav__toggle" type="button" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Toggle navigation">{mobileOpen ? '×' : '☰'}</button><nav className={mobileOpen ? 'redesign-nav__links is-open' : 'redesign-nav__links'}><a href="#product" onClick={() => setMobileOpen(false)}>Product</a><a href="#how-it-works" onClick={() => setMobileOpen(false)}>How it works</a><div className={`redesign-nav__menu${developerMenuOpen ? ' is-open' : ''}`}><button type="button" aria-expanded={developerMenuOpen} onClick={() => setDeveloperMenuOpen(!developerMenuOpen)}>Developers <span>⌄</span></button><div className="redesign-nav__dropdown"><a href="/docs" onClick={() => { setMobileOpen(false); setDeveloperMenuOpen(false); }}>API Documentation <small>Read the contract</small></a><a href="/rest-api" onClick={() => { setMobileOpen(false); setDeveloperMenuOpen(false); }}>REST API Examples <small>Copy ready requests</small></a></div></div><a href="#providers" onClick={() => setMobileOpen(false)}>Providers</a><a className="redesign-nav__login" href="/login" onClick={() => setMobileOpen(false)}>Sign in</a><a className="redesign-button redesign-button--nav" href="/login" onClick={() => setMobileOpen(false)}>Get started <span>↗</span></a></nav></div>
     </header>
+    {developerMenuOpen && developerMenuPosition && createPortal(<div className="redesign-nav__dropdown redesign-nav__dropdown--portal" style={developerMenuPosition} aria-label="Developer resources"><a href="/docs" onClick={() => { setMobileOpen(false); setDeveloperMenuOpen(false); }}>API Documentation <small>Read the contract</small></a><a href="/rest-api" onClick={() => { setMobileOpen(false); setDeveloperMenuOpen(false); }}>REST API Examples <small>Copy ready requests</small></a></div>, document.body)}
     <main>
       <section className="redesign-hero" id="product"><div className="redesign-shell redesign-hero__grid"><div className="redesign-hero__copy"><div className="redesign-pill"><span className="redesign-pill__dot" /> Payment truth, in one request</div><h1>Stop guessing.<br /><em>Start knowing.</em></h1><p className="redesign-hero__lead">A calmer way to verify Ethiopian payments. One API reads the receipt, finds the provider, and returns an answer your product understands.</p><div className="redesign-hero__actions"><a className="redesign-button" href="/login">Build with BirrTrust <span>↗</span></a><a className="redesign-text-link" href="#how-it-works">See how it works <span>↓</span></a></div><div className="redesign-hero__trust"><span>Trusted signal layer</span><div className="redesign-avatar-stack"><b>BT</b><b>✓</b><b>ET</b></div><span>for modern payment teams</span></div></div><div className="redesign-hero__visual"><div className="redesign-orbit redesign-orbit--one" /><div className="redesign-orbit redesign-orbit--two" /><div className="redesign-status-card"><span className="redesign-status-card__pulse" /> LIVE RECEIPT SIGNAL <strong>98.4%</strong></div><div className="redesign-receipt"><div className="redesign-receipt__head"><span className="redesign-receipt__logo">B</span><div><b>Payment found</b><small>Just now · CBE</small></div><span className="redesign-check">✓</span></div><div className="redesign-receipt__amount">250.00 <small>ETB</small></div><div className="redesign-receipt__line"><span>Transaction ID</span><b>FT25356LL011</b></div><div className="redesign-receipt__line"><span>Confidence</span><b className="redesign-green">High · 98%</b></div><div className="redesign-receipt__bar"><span /></div><div className="redesign-receipt__footer"><span>BirrTrust verified</span><span>11:42:08</span></div></div><div className="redesign-floating-chip redesign-floating-chip--top">✦ <span>All providers<br /><b>one interface</b></span></div><div className="redesign-floating-chip redesign-floating-chip--bottom">↗ <span>Response time<br /><b>240 ms</b></span></div></div></div></section>
       <section className="redesign-provider-rail" id="providers"><div className="redesign-provider-rail__inner"><span>WORKS ACROSS YOUR NETWORK</span><div className="redesign-provider-logos" aria-label="Banks and wallets"><div className="redesign-provider-logos__track">{[0, 1].map((copy) => <div className="redesign-provider-logos__group" key={copy} aria-hidden={copy === 1}>{providers.map(([name, logo]) => <div key={`${copy}-${name}`}><img src={logo} alt={copy === 0 ? `${name} logo` : ''} /><b>{name}</b></div>)}</div>)}</div></div><span className="redesign-provider-count">+ more connected</span></div></section>
